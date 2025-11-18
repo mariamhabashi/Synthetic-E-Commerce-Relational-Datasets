@@ -1,0 +1,41 @@
+version: 2
+models:
+  # Staging Model Tests
+  - name: stg_customers
+    columns:
+      - name: CUSTOMER_ID
+        tests:
+          - unique
+          - not_null
+      - name: GENDER
+        tests:
+          # Test to ensure the value is one of the three allowed values
+          - accepted_values:
+              values: ['MALE', 'FEMALE', 'OTHER']
+
+  - name: stg_orders
+    columns:
+      - name: ORDER_ID
+        tests:
+          - unique
+          - not_null
+      # Relationship test to ensure every order is linked to an existing customer
+      - name: CUSTOMER_ID
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: CUSTOMER_ID
+
+  # Marts Model Tests
+  - name: fct_order_items
+    columns:
+      - name: ORDER_ITEM_ID
+        tests:
+          - unique
+          - not_null
+      - name: ITEM_REVENUE
+        tests:
+          # Test to ensure that revenue cannot be a negative value
+          - greater_than_or_equal_to:
+              value: 0
+

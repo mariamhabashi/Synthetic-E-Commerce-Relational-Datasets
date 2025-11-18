@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: raw_data
+    database: ecommerce_db
+    schema: raw
+    tables:
+      - name: CUSTOMERS
+      - name: ORDERS
+      - name: PRODUCTS
+      - name: ORDER_ITEMS
+      - name: PRODUCT_REVIEWS
